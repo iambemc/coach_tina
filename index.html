@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: Warm Rose & Cream. The palette uses a soft cream (#FFFBF7) and a gentle rose (#fef2f2) for backgrounds to create a calm, supportive atmosphere. Headings use a deep rose (#9f1239) for elegant emphasis. Actionable elements like buttons use a vibrant, stronger rose (#e11d48) to draw attention and encourage clicks, while primary text is a highly readable dark gray (#374151). -->
+<!-- Application Structure Plan: A single-page, linear narrative structure was chosen to guide potential clients on a clear journey. The flow is designed to build trust and encourage action: 1. Hero Section (Problem/Promise): Immediately grabs attention and presents the core value proposition. 2. About Section (Personal Story): Builds a personal connection and establishes credibility for Coach Tina. 3. Services Section (The 'How'): Clearly outlines the specific areas of coaching. 4. Journey Section (The Process): Demystifies the coaching process. 5. Testimonial Section (Social Proof): Provides validation. 6. FAQ Section (Overcome Objections): Answers common questions. 7. Lead Magnet (Value Offer): Captures leads. 8. CTA Section (Action): A final, clear call-to-action prompts the user to take the next step. -->
+<!-- Visualization & Content Choices: The source material is qualitative. Content is presented through structured HTML sections to achieve specific communication goals: 1. Report Info: Coaching Process -> Goal: Clarify -> Presentation: A numbered, 3-step visual "Journey" section. 2. Report Info: Client success -> Goal: Persuade -> Presentation: An interactive testimonial slider to show multiple quotes. 3. Report Info: Common client questions -> Goal: Inform/Reassure -> Presentation: An interactive accordion FAQ section. 4. Report Info: Offer value -> Goal: Lead Generation -> Presentation: A "Free Resource" section with an email input form. These interactive elements increase engagement and build more trust than static text alone. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiant Rebirth Coaching | With Coach Tina</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFBF7;
+        }
+        .font-lora {
+            font-family: 'Lora', serif;
+        }
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .header-scrolled {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <header id="main-header" class="bg-transparent backdrop-blur-md fixed top-0 z-50 w-full transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-rose-800 font-lora">Radiant Rebirth Coaching</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-gray-600 hover:text-rose-700 transition duration-300">About Tina</a>
+                <a href="#services" class="text-gray-600 hover:text-rose-700 transition duration-300">How I Help</a>
+                <a href="#faq" class="text-gray-600 hover:text-rose-700 transition duration-300">FAQ</a>
+                <a href="#contact" class="bg-rose-600 text-white font-medium py-2 px-4 rounded-full hover:bg-rose-700 transition duration-300 shadow-md">Book a Free Call</a>
+            </div>
+             <button id="mobile-menu-button" class="md:hidden text-gray-700 text-3xl focus:outline-none" aria-label="Open menu">
+                &#9776;
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 bg-white">
+            <a href="#about" class="block py-2 text-gray-600 hover:text-rose-700">About Tina</a>
+            <a href="#services" class="block py-2 text-gray-600 hover:text-rose-700">How I Help</a>
+            <a href="#faq" class="block py-2 text-gray-600 hover:text-rose-700">FAQ</a>
+            <a href="#contact" class="block mt-2 bg-rose-600 text-white text-center font-medium py-2 px-4 rounded-full hover:bg-rose-700 shadow-md">Book a Free Call</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="text-center pt-32 pb-20 md:pt-48 md:pb-32 px-6 bg-rose-50">
+            <div class="container mx-auto">
+                <h1 class="text-4xl md:text-6xl font-lora font-bold text-rose-900 leading-tight">Rediscover Your Spark. <br>Reclaim Your Love Story.</h1>
+                <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-gray-600">I help divorced and single women heal from the past, rebuild unshakable confidence, and attract the healthy, fulfilling love they truly deserve.</p>
+                <a href="#contact" class="mt-10 inline-block bg-rose-600 text-white font-bold py-4 px-8 rounded-full text-lg hover:bg-rose-700 transition duration-300 transform hover:scale-105 shadow-xl">Start Your Journey Today</a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                    <div class="md:w-1/2 text-center md:text-left fade-in-element">
+                        <h2 class="text-3xl md:text-4xl font-lora font-bold text-rose-800 mb-4">Hi, I'm Tina.</h2>
+                        <p class="mb-4 leading-relaxed">I know the pain of heartbreak and the challenge of starting over. My own journey through divorce led me to discover the powerful tools and mindset shifts that not only helped me heal, but allowed me to build a life and relationship more beautiful than I ever imagined.</p>
+                        <p class="leading-relaxed">Now, as a certified relationship coach, my mission is to guide you on your own path of transformation. Together, we'll turn your pain into power and your uncertainty into clarity, creating a future filled with self-love and genuine connection.</p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center items-center fade-in-element">
+                        <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="A professional headshot of Coach Tina" class="rounded-full shadow-2xl w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-white">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 md:py-24 bg-rose-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-lora font-bold text-rose-800 mb-2 fade-in-element">How I Can Help You</h2>
+                <p class="max-w-2xl mx-auto text-lg text-gray-600 mb-12 fade-in-element">My coaching is tailored to your unique journey. We focus on key areas to create lasting change:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in-element">
+                        <div class="flex items-center justify-center h-16 w-16 bg-rose-100 rounded-full mx-auto mb-4"><span class="text-3xl text-rose-600">❤️</span></div>
+                        <h3 class="text-xl font-bold font-lora text-gray-800 mb-2">Heal from Heartbreak</h3>
+                        <p class="text-gray-600">Process past pain and release emotional baggage to create space for a healthy future.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in-element" style="transition-delay: 150ms;">
+                        <div class="flex items-center justify-center h-16 w-16 bg-rose-100 rounded-full mx-auto mb-4"><span class="text-3xl text-rose-600">✨</span></div>
+                        <h3 class="text-xl font-bold font-lora text-gray-800 mb-2">Rebuild Self-Worth</h3>
+                        <p class="text-gray-600">Reconnect with your authentic self and cultivate unshakable confidence from within.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in-element" style="transition-delay: 300ms;">
+                         <div class="flex items-center justify-center h-16 w-16 bg-rose-100 rounded-full mx-auto mb-4"><span class="text-3xl text-rose-600">💬</span></div>
+                        <h3 class="text-xl font-bold font-lora text-gray-800 mb-2">Master Communication</h3>
+                        <p class="text-gray-600">Learn to express your needs, set boundaries, and foster deep, meaningful connections.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in-element" style="transition-delay: 450ms;">
+                         <div class="flex items-center justify-center h-16 w-16 bg-rose-100 rounded-full mx-auto mb-4"><span class="text-3xl text-rose-600">🧭</span></div>
+                        <h3 class="text-xl font-bold font-lora text-gray-800 mb-2">Date with Intention</h3>
+                        <p class="text-gray-600">Navigate the modern dating world with clarity, confidence, and a clear vision for your future.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-lora font-bold text-rose-800 mb-12 text-center">Our Journey Together</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                    <div class="md:w-5/12 flex justify-center">
+                        <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Coach Tina, representing the coaching journey" class="rounded-2xl shadow-2xl w-full max-w-md h-96 object-cover border-4 border-white">
+                    </div>
+                    <div class="md:w-7/12 space-y-8">
+                        <div class="flex items-start gap-6">
+                            <div class="text-4xl font-lora text-rose-300 font-bold mt-1">01</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-xl font-lora text-rose-800">Discovery & Foundation</h3>
+                                <p class="text-gray-600 leading-relaxed">We start with a complimentary call to understand your story, followed by deep work to heal past wounds and build a strong foundation of self-worth.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-6">
+                            <div class="text-4xl font-lora text-rose-300 font-bold mt-1">02</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-xl font-lora text-rose-800">Clarity & Confidence</h3>
+                                <p class="text-gray-600 leading-relaxed">Here, we define your vision for a healthy relationship, master new communication skills, and build unshakeable confidence in who you are.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-6">
+                            <div class="text-4xl font-lora text-rose-300 font-bold mt-1">03</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-xl font-lora text-rose-800">Action & Connection</h3>
+                                <p class="text-gray-600 leading-relaxed">Putting it all into practice. You'll learn to date with intention, set healthy boundaries, and attract the partnership you truly deserve.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="py-20 md:py-24 bg-rose-50">
+            <div class="container mx-auto px-6 text-center fade-in-element">
+                 <h2 class="text-3xl font-lora font-bold text-rose-800 mb-8">What My Clients Say</h2>
+                 <div class="max-w-3xl mx-auto relative">
+                    <div id="testimonial-container" class="overflow-hidden">
+                        <div id="testimonial-slider" class="flex transition-transform duration-500 ease-in-out">
+                        </div>
+                    </div>
+                     <button id="prev-testimonial" class="absolute top-1/2 -translate-y-1/2 left-0 md:-left-16 bg-white/50 hover:bg-white rounded-full p-2 transition"><span class="text-2xl">‹</span></button>
+                    <button id="next-testimonial" class="absolute top-1/2 -translate-y-1/2 right-0 md:-right-16 bg-white/50 hover:bg-white rounded-full p-2 transition"><span class="text-2xl">›</span></button>
+                 </div>
+            </div>
+        </section>
+        
+        <section id="faq" class="py-20 md:py-24">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-lora font-bold text-rose-800 mb-8 text-center fade-in-element">Frequently Asked Questions</h2>
+                <div class="space-y-4 fade-in-element">
+                    <div class="bg-white border border-rose-100 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="font-semibold text-gray-800">Who is this coaching for?</span>
+                            <span class="text-2xl text-rose-400 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-gray-600">
+                            <p>This coaching is specifically designed for single or divorced women who feel stuck in a cycle of unsatisfying relationships, are struggling with confidence after a breakup, and are ready to do the inner work to attract a healthy, long-lasting partnership.</p>
+                        </div>
+                    </div>
+                     <div class="bg-white border border-rose-100 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="font-semibold text-gray-800">How long is the coaching program?</span>
+                            <span class="text-2xl text-rose-400 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-gray-600">
+                            <p>My signature program is a 3-month journey, which allows us enough time to move through healing, rebuilding, and taking intentional action. I also offer other packages which we can discuss on our free discovery call.</p>
+                        </div>
+                    </div>
+                     <div class="bg-white border border-rose-100 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="font-semibold text-gray-800">What happens on the free discovery call?</span>
+                            <span class="text-2xl text-rose-400 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-gray-600">
+                            <p>The discovery call is a relaxed, no-pressure 30-minute chat. It's a chance for us to get to know each other, for you to share where you're at, and for me to explain how I can help. We'll see if we're a good fit, and you can ask any questions you have.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="bg-rose-50">
+             <div class="container mx-auto px-6 py-20 text-center fade-in-element">
+                <h2 class="text-3xl md:text-4xl font-lora font-bold text-rose-800 mb-4">Start Your Healing Today</h2>
+                 <p class="max-w-2xl mx-auto text-lg text-gray-600 mb-8">Download my free guide: <span class="font-semibold">"5 Mindset Shifts to Attract the Love You Deserve"</span> and begin your journey back to confidence.</p>
+                 <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                     <input type="email" placeholder="Enter your email address" class="w-full px-4 py-3 rounded-full border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-400" required>
+                     <button type="submit" class="bg-rose-600 text-white font-bold py-3 px-8 rounded-full hover:bg-rose-700 transition duration-300 shadow-lg">Get My Free Guide</button>
+                 </form>
+            </div>
+        </section>
+
+        <section id="contact" class="bg-rose-800 text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h2 class="text-3xl md:text-4xl font-lora font-bold mb-4">Ready to Write Your Next Chapter?</h2>
+                <p class="max-w-2xl mx-auto text-lg text-rose-100 mb-8">Your past does not define your future. If you're ready to leave heartbreak behind and step into a future filled with confidence and love, let's talk. Your initial discovery call is completely free.</p>
+                <a href="#" class="inline-block bg-white text-rose-800 font-bold py-4 px-8 rounded-full text-lg hover:bg-rose-100 transition duration-300 transform hover:scale-105 shadow-2xl">Book Your Free Discovery Call</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-100 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-600">
+            <p>&copy; 2025 Radiant Rebirth Coaching. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+
+            const testimonials = [
+                {
+                    quote: "Working with Tina was life-changing. I went from feeling lost and broken after my divorce to feeling empowered, confident, and hopeful about love again. She gave me the tools to not only find a new partner but to build a relationship that's healthier than any I've ever known.",
+                    author: "Sarah K."
+                },
+                {
+                    quote: "I was skeptical about coaching, but Tina's warmth and insight were incredible. She helped me see patterns I couldn't see myself and gave me the confidence to start dating again, but this time with purpose and high standards. I feel like a new person.",
+                    author: "Jessica M."
+                },
+                {
+                    quote: "Before Tina, I thought I was doomed to repeat the same relationship mistakes. She provided a safe space to heal and practical strategies to change my approach to love. I'm now in a loving, respectful partnership that I never thought was possible for me.",
+                    author: "Emily R."
+                }
+            ];
+            
+            const slider = document.getElementById('testimonial-slider');
+            testimonials.forEach(t => {
+                const slide = document.createElement('div');
+                slide.className = 'w-full flex-shrink-0';
+                slide.innerHTML = `
+                    <div class="bg-white p-8 rounded-lg shadow-xl">
+                        <p class="text-lg italic text-gray-600">"${t.quote}"</p>
+                        <p class="mt-6 font-bold text-rose-700">- ${t.author}</p>
+                    </div>
+                `;
+                slider.appendChild(slide);
+            });
+
+            let currentIndex = 0;
+            const totalSlides = testimonials.length;
+            const nextBtn = document.getElementById('next-testimonial');
+            const prevBtn = document.getElementById('prev-testimonial');
+
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSlider();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            });
+
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(button => {
+                button.addEventListener('click', () => {
+                    const answer = button.nextElementSibling;
+                    const icon = button.querySelector('span:last-child');
+                    
+                    if (answer.style.maxHeight) {
+                        answer.style.maxHeight = null;
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        faqQuestions.forEach(btn => {
+                            btn.nextElementSibling.style.maxHeight = null;
+                            btn.querySelector('span:last-child').style.transform = 'rotate(0deg)';
+                        })
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                        icon.style.transform = 'rotate(45deg)';
+                    }
+                });
+            });
+
+            const faders = document.querySelectorAll('.fade-in-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            faders.forEach(fader => {
+                observer.observe(fader);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
